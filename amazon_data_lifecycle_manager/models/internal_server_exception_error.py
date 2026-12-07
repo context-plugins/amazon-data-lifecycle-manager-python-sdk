@@ -1,0 +1,16 @@
+from __future__ import annotations
+
+from pydantic import Field
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+
+
+class InternalServerExceptionError(SdkBaseModel):
+    message: Optional[str] = Field(default=UNSET, alias="Message")
+    code: Optional[str] = Field(default=UNSET, alias="Code")
+
+
+class InternalServerExceptionErrorDict(TypedDict):
+    message: NotRequired[str]
+    code: NotRequired[str]
